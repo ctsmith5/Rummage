@@ -9,6 +9,7 @@ import 'services/sales_service.dart';
 import 'services/location_service.dart';
 import 'services/favorite_service.dart';
 import 'services/profile_service.dart';
+import 'services/notification_service.dart';
 import 'screens/splash_screen.dart';
 import 'app_nav.dart';
 
@@ -26,7 +27,11 @@ void main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-    runApp(const RummageApp());
+
+    final notificationService = NotificationService();
+    await notificationService.initialize();
+
+    runApp(RummageApp(notificationService: notificationService));
   } catch (e, stackTrace) {
     // If Firebase isn't configured correctly (common on iOS without GoogleService-Info.plist),
     // the app should NOT continue into runtime and then fail with opaque Auth errors.
@@ -37,7 +42,9 @@ void main() async {
 }
 
 class RummageApp extends StatelessWidget {
-  const RummageApp({super.key});
+  final NotificationService notificationService;
+
+  const RummageApp({super.key, required this.notificationService});
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +55,7 @@ class RummageApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => LocationService()),
         ChangeNotifierProvider(create: (_) => FavoriteService()),
         ChangeNotifierProvider(create: (_) => ProfileService()),
+        ChangeNotifierProvider.value(value: notificationService),
       ],
       child: MaterialApp(
         navigatorKey: appNavigatorKey,

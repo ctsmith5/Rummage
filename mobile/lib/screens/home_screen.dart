@@ -9,6 +9,7 @@ import '../services/auth_service.dart';
 import '../services/sales_service.dart';
 import '../services/location_service.dart';
 import '../services/favorite_service.dart';
+import '../services/notification_service.dart';
 import '../services/profile_service.dart';
 import '../theme/app_colors.dart';
 import '../widgets/map_pin_card.dart';
@@ -181,6 +182,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _logout() async {
+    await context.read<NotificationService>().clearToken();
     await context.read<AuthService>().logout();
     if (mounted) {
       Navigator.of(context).pushReplacement(

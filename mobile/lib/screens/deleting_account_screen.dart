@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../services/auth_service.dart';
+import '../services/notification_service.dart';
 import '../services/firebase_storage_service.dart';
 import '../services/profile_service.dart';
 import '../theme/app_colors.dart';
@@ -51,6 +52,7 @@ class _DeletingAccountScreenState extends State<DeletingAccountScreen> {
       }
 
       // 5) Sign out locally and return to login
+      await context.read<NotificationService>().clearToken();
       await context.read<AuthService>().logout();
       if (!mounted) return;
       Navigator.of(context).pushAndRemoveUntil(

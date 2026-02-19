@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import '../models/profile.dart';
 import '../app_nav.dart';
 import '../services/auth_service.dart';
+import '../services/notification_service.dart';
 import '../services/firebase_storage_service.dart';
 import '../services/profile_service.dart';
 import '../theme/app_colors.dart';
@@ -680,6 +681,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onPressed: _saving
                     ? null
                     : () async {
+                        await context.read<NotificationService>().clearToken();
                         await context.read<AuthService>().logout();
                         if (!mounted) return;
                         Navigator.of(context).pushAndRemoveUntil(
